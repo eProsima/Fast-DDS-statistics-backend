@@ -19,23 +19,28 @@ This release includes the following **internal changes**:
 
 * Add a CLAUDE.md pointing to the DDS Monitor Pro Claude Code setup
 
-This release includes the following **dependencies**:
+This release includes the following **dependencies update**:
 
 .. list-table::
     :header-rows: 1
 
     *   -
         - Repository
-        - Version
+        - Old Version
+        - New Version
     *   - Fast CDR
         - `eProsima/Fast-CDR <https://github.com/eProsima/Fast-CDR>`__
+        - `v2.4.0 <https://github.com/eProsima/Fast-CDR/releases/tag/v2.4.0>`__
         - `v2.4.0 <https://github.com/eProsima/Fast-CDR/releases/tag/v2.4.0>`__
     *   - Fast DDS |Pro|
         - `eProsima/Fast-DDS-Pro <https://github.com/eProsima/Fast-DDS-Pro>`__
         - `v3.7.0.1 <https://github.com/eProsima/Fast-DDS-Pro/releases/tag/v3.7.0.1>`__
+        - `v3.7.0.1 <https://github.com/eProsima/Fast-DDS-Pro/releases/tag/v3.7.0.1>`__
     *   - Fast DDS Gen |Pro|
         - `eProsima/Fast-DDS-Gen-Pro <https://github.com/eProsima/Fast-DDS-Gen-Pro>`__
         - `v4.4.0.1 <https://github.com/eProsima/Fast-DDS-Gen-Pro/releases/tag/v4.4.0.1>`__
+        - `v4.4.0.1 <https://github.com/eProsima/Fast-DDS-Gen-Pro/releases/tag/v4.4.0.1>`__
     *   - IDL Parser
         - `eProsima/IDL-Parser <https://github.com/eProsima/IDL-Parser.git>`__
+        - `v4.4.0 <https://github.com/eProsima/IDL-Parser/releases/tag/v4.4.0>`__
         - `v4.4.0 <https://github.com/eProsima/IDL-Parser/releases/tag/v4.4.0>`__
