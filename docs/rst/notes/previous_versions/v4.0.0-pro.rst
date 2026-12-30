@@ -46,7 +46,7 @@ This release includes the following **dependencies update**:
         - `v3.7.0.1 <https://github.com/eProsima/Fast-DDS-Pro/releases/tag/v3.7.0.1>`__
     *   - Fast DDS Gen |Pro|
         - `eProsima/Fast-DDS-Gen-Pro <https://github.com/eProsima/Fast-DDS-Gen-Pro>`__
-        - `v4.3.0 <https://github.com/eProsima/Fast-DDS-Gen/releases/tag/v4.3.0>`__
+        - \-
         - `v4.4.0.1 <https://github.com/eProsima/Fast-DDS-Gen-Pro/releases/tag/v4.4.0.1>`__
     *   - IDL Parser
         - `eProsima/IDL-Parser <https://github.com/eProsima/IDL-Parser.git>`__
