@@ -166,7 +166,8 @@ Timing and severity
       - Time during which a resolved alert reopens instead of creating a new one.
     * - ``notify_every``
       - 60 seconds
-      - Minimum time between two notifications of the same alert. Occurrences are always counted.
+      - Minimum time between two notifications of the same alert, except when its severity is escalated, which is
+        notified immediately. Occurrences are always counted.
     * - ``escalate_after``
       - 0 (never)
       - Time firing after which the severity is raised to ``escalate_to``.
