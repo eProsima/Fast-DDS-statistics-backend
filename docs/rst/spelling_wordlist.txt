@@ -4,6 +4,7 @@ Backend
 bitmask
 Bitmask
 Bitwise
+bugfixes
 CMake
 codec
 colcon
@@ -58,4 +59,12 @@ uncorrectly
 wget
 Hotfix
 undiscovery
+unregister
 XTypes
+acknowledgement
+bitmasks
+bitsets
+Demangle
+lossy
+MiB
+Unregistering

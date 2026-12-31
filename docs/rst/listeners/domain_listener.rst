@@ -78,3 +78,8 @@ DomainListener defines the following callbacks:
 * |DomainListener::on_alert_timeout-api|:
   An alert has been unmatched, or created without any matching entities in the monitored domain.
   The callback arguments contain the alert information and the domain the alert belongs to.
+
+* |DomainListener::on_alerts_changed-api| |Pro|:
+  Alerts of the domain have been raised, resolved or otherwise changed. Only available in *Fast DDS Statistics Backend
+  Pro* (see :ref:`pro_alerts`).
+  The callback arguments contain the domain and the list of alerts that changed, each with its latest state.

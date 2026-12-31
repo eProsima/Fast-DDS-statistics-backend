@@ -38,6 +38,11 @@ describes which |StatusKind-api| each of these :ref:`entities<types_entity_kind>
 
 .. note::
 
+  In *Fast DDS Statistics Backend Pro*, |INCONSISTENT_TOPIC-api| is also supported for |DATAWRITER-api| and
+  |DATAREADER-api| since v4.3.0. Request it with an ``InconsistentTopicSample`` (see :ref:`types_status_kind`).
+
+.. note::
+
   For entity transitions, |WARNING-api| status level takes precedence over |OK-api| level, and |ERROR-api| does over
   |WARNING-api| and |OK-api| levels.
 

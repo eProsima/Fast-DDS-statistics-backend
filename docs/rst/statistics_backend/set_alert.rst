@@ -5,6 +5,10 @@
 Set entity alert
 ----------------
 
+.. note::
+   In *Fast DDS Statistics Backend Pro* this function is deprecated. Use :ref:`alert rules <pro_alerts>` instead, which
+   can watch more kinds of data and keep the history of each alert.
+
 |set_alert-api| sets an alert that watches for a condition on a specific entity or
 group of entities. Two kinds of alert are available (see :ref:`types_alert_kind`): |AlertKind::NEW_DATA-api|,
 which triggers as soon as new data is received, and |AlertKind::NO_DATA-api|, which triggers when no data has

@@ -101,6 +101,8 @@ Finally, call |get_data-api| with the pairs that |get_entities-api| returns.
 .. warning::
    If *Fast DDS Statistics Backend* has no data for a given bin, the value returned for it is the one supplied by
    `std::numeric_limits<double>::quiet_NaN <https://en.cppreference.com/w/cpp/types/numeric_limits/quiet_NaN>`_.
+   *Fast DDS Statistics Backend Pro* returns ``0`` instead for the count kinds while they are being collected (see
+   :ref:`pro_count_bins`).
 
 .. _statistics_backend_get_data_no_time_overloads:
 

@@ -1,0 +1,58 @@
+.. _release_notes:
+
+.. TODO uncomment when there are forthcoming notes
+.. .. include:: forthcoming_version.rst
+
+###################
+Version 4.3.0 |Pro|
+###################
+
+This release includes the following **features**:
+
+* Add alert rules and alerts
+* Register and unregister data types per domain
+* Register all the types of a directory of IDL files
+* Detect inconsistent topics and data type conflicts
+* Support topic instances: query, spy and export the instances of a topic
+
+This release includes the following **bugfixes**:
+
+* Tell count statistics that are 0 from those that were not collected
+* Receive user data from applications using Fast DDS 3.3 and older
+* Name the metatraffic topic after the monitored domain
+* Reactivate proxy entities on rediscovery
+* Fix registering types on Windows when Visual Studio's compiler is not in the ``PATH``
+* Point to the permissions when a secure monitor's reader is refused
+* Fix out-of-bounds read when an entity is not found
+
+This release includes the following **internal changes**:
+
+* Update cleanup in CI
+* Switch back to Fast DDS Pro main and regenerate types with Fast DDS Gen Pro v4.5.0.1
+* Run the tests that monitor the same domains one at a time
+
+This release includes the following **dependencies update**:
+
+.. list-table::
+    :header-rows: 1
+
+    *   -
+        - Repository
+        - Old Version
+        - New Version
+    *   - Fast CDR
+        - `eProsima/Fast-CDR <https://github.com/eProsima/Fast-CDR>`__
+        - `v2.4.0 <https://github.com/eProsima/Fast-CDR/releases/tag/v2.4.0>`__
+        - `v2.5.0 <https://github.com/eProsima/Fast-CDR/releases/tag/v2.5.0>`__
+    *   - Fast DDS |Pro|
+        - `eProsima/Fast-DDS-Pro <https://github.com/eProsima/Fast-DDS-Pro>`__
+        - `v3.7.0.1 <https://github.com/eProsima/Fast-DDS-Pro/releases/tag/v3.7.0.1>`__
+        - `v3.8.0.1 <https://github.com/eProsima/Fast-DDS-Pro/releases/tag/v3.8.0.1>`__
+    *   - Fast DDS Gen |Pro|
+        - `eProsima/Fast-DDS-Gen-Pro <https://github.com/eProsima/Fast-DDS-Gen-Pro>`__
+        - `v4.4.0.1 <https://github.com/eProsima/Fast-DDS-Gen-Pro/releases/tag/v4.4.0.1>`__
+        - `v4.5.0.1 <https://github.com/eProsima/Fast-DDS-Gen-Pro/releases/tag/v4.5.0.1>`__
+    *   - IDL Parser
+        - `eProsima/IDL-Parser <https://github.com/eProsima/IDL-Parser.git>`__
+        - `v4.4.0 <https://github.com/eProsima/IDL-Parser/releases/tag/v4.4.0>`__
+        - `v4.5.0 <https://github.com/eProsima/IDL-Parser/releases/tag/v4.5.0>`__

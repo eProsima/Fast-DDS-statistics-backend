@@ -71,6 +71,13 @@ Only |PARTICIPANT-api|, |DATAWRITER-api| and |DATAREADER-api| have associated st
 ..   | |INCONSISTENT_TOPIC-api|      | No              | Yes            | Yes            |
 ..   +-------------------------------+-----------------+----------------+----------------+
 
+.. note::
+
+  |INCONSISTENT_TOPIC-api| is supported in *Fast DDS Statistics Backend Pro* since v4.3.0, for |DATAWRITER-api| and
+  |DATAREADER-api|. It counts the topics discovered with the same name and an inconsistent data type. Its
+  |StatusLevel-api| is |ERROR-api| if there is any, and |OK-api| otherwise. The built-in *Inconsistent topic*
+  :ref:`alert rule <pro_alerts>` uses it.
+
 Each |StatusKind-api| has an associated |StatusLevel-api|, which is |OK-api| when the monitor service message
 reports no problem.
 An entity's |StatusLevel-api| is derived from all its status data. The table lists the

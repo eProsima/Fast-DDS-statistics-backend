@@ -29,18 +29,29 @@ Pro features:
 
 * :ref:`Type Registration <pro_type_registration>` |Pro| to register a user-supplied data type from its IDL
   definition (or from a serialized XTypes ``TypeObject``), so it becomes usable on topics whose type was never
-  discovered on the network.
+  discovered on the network. Types can be registered for all the domains or only for some, one by one or from a
+  directory of IDL files, and *data type conflicts* between definitions are detected.
 
 * :ref:`Topic Data Interaction <pro_topic_data_interaction>` |Pro| to publish samples on a topic, to spy a
-  topic's raw (non-JSON-serialized) data for high-throughput streams such as images, and to retrieve a topic's
-  dynamic type as a JSON schema suitable for building a form or a field-mapping editor.
+  topic with the metadata of each sample, to spy its raw (non-JSON-serialized) data for high-throughput streams such as
+  images, and to retrieve a topic's dynamic type as a JSON schema suitable for building a form or a field-mapping
+  editor.
+
+* :ref:`Topic Instances <pro_topic_instances>` |Pro| to list the instances of a keyed topic, spy only some of them, and
+  export them to a CSV file.
+
+* :ref:`Recording User Data <pro_recording>` |Pro| to record the user data of one or several domains to MCAP and SQLite
+  files, compatible with *eProsima DDS Recorder* and *DDS Replayer*.
+
+* :ref:`Alert Rules and Alerts <pro_alerts>` |Pro| to detect problems in statistics, entity statuses and topic samples,
+  with built-in rules for the most common ones, and to follow each problem until it is resolved.
 
 * :ref:`Statistics Collection Control <pro_statistics_control>` |Pro| to create and destroy statistics
   DataReaders on demand instead of subscribing to every statistics topic up front, and to compute several
   ``StatisticKind`` values from a single database query.
 
 * :ref:`Licensing and Safety <pro_licensing_safety>` |Pro| to validate the *Fast DDS Pro* / *Safe DDS* license at
-  startup.
+  startup, and to show its details.
 
 * :ref:`has_proxy_participants() <statistics_backend_has_proxy_participants>` |Pro| to detect whether a domain
   has proxied (remote) participants before a monitor is created on it.
@@ -105,7 +116,7 @@ Backend Pro*. See :ref:`statistics_backend_pro` for the full description of ever
       </tr>
       <tr>
         <th>Topic spy</th>
-        <td>✅ JSON spy with source timestamps, plus raw (non-JSON) high-throughput spy</td>
+        <td>✅ JSON spy with timestamps and sample metadata, plus raw (non-JSON) high-throughput spy</td>
         <td>✅ JSON spy only, no source timestamps</td>
       </tr>
       <tr>
@@ -124,6 +135,11 @@ Backend Pro*. See :ref:`statistics_backend_pro` for the full description of ever
         <td>⚠️ One StatisticKind per get_data() call</td>
       </tr>
       <tr>
+        <th>Alerts</th>
+        <td>✅ Rules on statistics, statuses, topic data and custom values, with history</td>
+        <td>⚠️ New data and no data alerts only</td>
+      </tr>
+      <tr>
         <th>Support</th>
         <td>✅ Direct engineering support</td>
         <td>❌ Community-based</td>
@@ -135,7 +151,22 @@ Backend Pro*. See :ref:`statistics_backend_pro` for the full description of ever
       </tr>
       <tr>
         <th>Type registration from IDL / TypeObject</th>
+        <td>✅ Per domain, also from a directory of IDL files</td>
+        <td>❌</td>
+      </tr>
+      <tr>
+        <th>Data type conflict detection</th>
         <td>✅</td>
+        <td>❌</td>
+      </tr>
+      <tr>
+        <th>Topic instances (list, spy, export to CSV)</th>
+        <td>✅</td>
+        <td>❌</td>
+      </tr>
+      <tr>
+        <th>Record user data to MCAP / SQLite</th>
+        <td>✅ Compatible with DDS Recorder</td>
         <td>❌</td>
       </tr>
       <tr>
