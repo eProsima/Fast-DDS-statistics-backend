@@ -135,6 +135,11 @@ Backend Pro*. See :ref:`statistics_backend_pro` for the full description of ever
         <td>⚠️ One StatisticKind per get_data() call</td>
       </tr>
       <tr>
+        <th>Alerts</th>
+        <td>✅ Rules on statistics, statuses, topic data and custom values, with history</td>
+        <td>⚠️ New data and no data alerts only</td>
+      </tr>
+      <tr>
         <th>Support</th>
         <td>✅ Direct engineering support</td>
         <td>❌ Community-based</td>
@@ -163,11 +168,6 @@ Backend Pro*. See :ref:`statistics_backend_pro` for the full description of ever
         <th>Record user data to MCAP / SQLite</th>
         <td>✅ Compatible with DDS Recorder</td>
         <td>❌</td>
-      </tr>
-      <tr>
-        <th>Alerts</th>
-        <td>✅ Rules on statistics, statuses, topic data and custom values, with history</td>
-        <td>⚠️ New data and no data alerts only</td>
       </tr>
       <tr>
         <th>Publish samples on a topic</th>

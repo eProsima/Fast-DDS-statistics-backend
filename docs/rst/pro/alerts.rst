@@ -28,7 +28,8 @@ An alert is in one of these states:
     * - ``FIRING``
       - The condition holds, or it held too recently to consider the alert resolved.
     * - ``ACKNOWLEDGED``
-      - Still firing, but a user has taken note of it. It keeps counting occurrences without notifying.
+      - Still firing, but a user has taken note of it. It keeps counting occurrences without notifying,
+        unless its severity is escalated.
     * - ``RESOLVED``
       - No longer firing. It reopens if the condition holds again within the ``reopen_window`` of the rule. After that
         time, a new alert is created instead.
@@ -211,7 +212,9 @@ Managing rules
 --------------
 
 * |get_alert_rules-api| returns all the rules, including the built-in ones.
-* |update_alert_rule-api| replaces the rule with the same ``id``. Its alerts are kept.
+* |update_alert_rule-api| replaces the rule with the same ``id``. Its alerts are kept, but the open ones are resolved if
+  the change affects what the rule watches (its source, data, topics, condition or ``split_by``) or leaves them out of
+  its scope.
 * |set_alert_rule_enabled-api| turns a rule on or off. Turning it off resolves its open alerts.
 * |remove_alert_rule-api| removes a rule and its alerts.
 * |get_alert_rule_latest_values-api| returns the last value that a rule saw from each thing it watches, even if it never
@@ -219,7 +222,8 @@ Managing rules
 * |alert_rule_breaches-api| tells whether a single value meets the condition of a rule, without considering its timing.
 
 Except |get_alert_rules-api| and |get_alert_rule_latest_values-api|, these functions return ``false`` if the rule does
-not exist (|alert_rule_breaches-api| takes the rule itself).
+not exist (|alert_rule_breaches-api| takes the rule itself). |remove_alert_rule-api| also returns ``false`` for a
+built-in rule, which cannot be removed.
 
 Being notified
 --------------
@@ -240,7 +244,8 @@ with its latest state. Its ``CallbackKind`` is ``ON_ALERTS_CHANGED``.
 Running a script
 ^^^^^^^^^^^^^^^^
 
-A rule can also run a script when one of its alerts is raised, and again every ``notify_every`` while it is firing:
+A rule can also run a script when one of its alerts is raised. While the alert is firing, the script runs again with new
+occurrences, at most once every ``notify_every``, and when its severity is escalated:
 
 .. literalinclude:: /code/StatisticsBackendProTests.cpp
     :language: c++

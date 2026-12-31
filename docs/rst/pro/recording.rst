@@ -21,7 +21,8 @@ both at the same time. The files are compatible with *eProsima DDS Recorder*, so
 * |get_recording_status-api| returns the status of the current recording of a monitor, or of its last one.
 
 |start_recording-api| throws |BadParameter-api| if the monitor is unknown or the configuration is invalid,
-|PreconditionNotMet-api| if the monitor is already being recorded, and |Error-api| if the files cannot be created.
+|PreconditionNotMet-api| if the monitor is already being recorded, and |Error-api| if the files cannot be created or
+there is not enough free disk space.
 
 .. note::
 
@@ -113,7 +114,8 @@ The defaults of |RecordingConfig-api| match those of *DDS Recorder*. Only ``outp
       - How SQLite stores each sample: ``CDR``, ``JSON`` or ``BOTH``.
     * - ``safety_margin``
       - 10 MiB
-      - Free disk space to keep in the output folder. Lower values are raised to 10 MiB.
+      - Free disk space to keep in the output folder. A recording does not start with less, and stops when the free
+        space falls below it. Lower values are raised to 10 MiB.
     * - ``ros2_types``
       - ``false``
       - Demangle ROS 2 topic and type names.
@@ -157,10 +159,11 @@ Stopping or clearing a monitor also stops its recording. After that |get_recordi
 |stop_monitor-api| and |clear_monitor-api| have an overload with a |RecordingStatus-api| output parameter that receives
 the final status.
 
-Recording several monitors in the same files
---------------------------------------------
+Recording several domains in the same files
+-------------------------------------------
 
-A second overload of |start_recording-api| takes several monitors, each with its own |RecordingTopicScope-api|
+Each monitor created with |init_monitor-api| watches one domain. To record several domains in the same files, pass their
+monitors to the second overload of |start_recording-api|, each with its own |RecordingTopicScope-api|
 (``RecordingConfig::topic_scope`` is not used):
 
 .. literalinclude:: /code/StatisticsBackendProTests.cpp
@@ -169,16 +172,16 @@ A second overload of |start_recording-api| takes several monitors, each with its
     :end-before: //!
     :dedent: 8
 
-* |join_recording-api| adds another monitor to a recording in progress.
-* |stop_recording-api| takes one monitor out of the recording. The files are closed when the last one leaves, so until
-  then the returned status is still ``active``.
+* |join_recording-api| adds the monitor of another domain to a recording in progress.
+* |stop_recording-api| takes the monitor of one domain out of the recording. The files are closed when the last one
+  leaves, so until then the returned status is still ``active``.
 * The names of the files have no domain suffix.
 
 .. warning::
 
    *DDS Recorder* files do not store the domain. Topics with the same name in several domains are recorded as a single
-   topic, with the QoS of the first monitor and the partitions of the endpoints of all of them.
+   topic, with the QoS of the first domain and the partitions of the endpoints of all of them.
 
-   A type name is also described only once, with the definition of the first monitor that has one. Call
-   |get_types_defined_differently-api| before recording to know which type names the monitors decode with different
+   A type name is also described only once, with the definition of the first domain that has one. Call
+   |get_types_defined_differently-api| before recording to know which type names the domains decode with different
    definitions.
