@@ -50,4 +50,4 @@ This release includes the following **dependencies update**:
     *   - IDL Parser
         - `eProsima/IDL-Parser <https://github.com/eProsima/IDL-Parser.git>`__
         - `v3.0.0 <https://github.com/eProsima/IDL-Parser/releases/tag/v3.0.0>`__
-        - `v3.0.0 <https://github.com/eProsima/IDL-Parser/releases/tag/v3.0.0>`__
+        - `v3.0.2 <https://github.com/eProsima/IDL-Parser/releases/tag/v3.0.2>`__
