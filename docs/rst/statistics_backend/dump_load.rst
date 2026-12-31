@@ -19,6 +19,12 @@ in-process and not persisted.
 
 For the format of the dumped data, see :ref:`database dumps`.
 
+.. note::
+    In *Fast DDS Statistics Backend Pro*, the file also contains the :ref:`alert log <pro_alerts>`, which is restored as
+    history when the file is loaded. The in-memory overload does not include it.
+
+    To save the user data of the topics, and not only the statistics, see :ref:`pro_recording`.
+
 .. warning::
     A saved database can only be loaded on an empty Backend.
     This means that no monitors were initialized since the Backend started,

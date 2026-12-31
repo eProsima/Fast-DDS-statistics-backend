@@ -61,3 +61,10 @@ Hotfix
 undiscovery
 unregister
 XTypes
+acknowledgement
+bitmasks
+bitsets
+Demangle
+lossy
+MiB
+Unregistering

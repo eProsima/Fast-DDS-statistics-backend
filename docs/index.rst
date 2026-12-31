@@ -33,6 +33,9 @@
    /rst/pro/pro_features
    /rst/pro/type_registration
    /rst/pro/topic_data_interaction
+   /rst/pro/topic_instances
+   /rst/pro/recording
+   /rst/pro/alerts
    /rst/pro/statistics_control
    /rst/pro/licensing_and_safety
 

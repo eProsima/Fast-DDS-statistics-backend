@@ -12,10 +12,11 @@ requirement by letting an application supply a type definition directly. The typ
 whose publisher has not started yet, or whose type is never advertised over DDS (for example a *Safe DDS*
 topic).
 
-A registered type is available globally: it is added to every active monitor and to any monitor created
-afterwards. It is resolvable by name from the same spy, publisher, topic-chart and topic-type-schema flows
-described in :ref:`pro_topic_data_interaction`, for a topic name of the caller's choosing. Registration is
-session-only: registered types are not persisted across a process restart, and must be registered again if
+By default, a registered type is available in every domain: it is added to every active monitor and to any monitor
+created afterwards. It can also be registered :ref:`only for some domains <pro_type_registration_scope>`. It is
+resolvable by name from the same spy, publisher, topic-chart and topic-type-schema flows
+described in :ref:`pro_topic_data_interaction`, for a topic name of the caller's choosing. Discovery
+never replaces a registered definition. Registration is session-only: registered types are not persisted across a process restart, and must be registered again if
 needed.
 
 Registering from IDL
@@ -60,6 +61,12 @@ human-readable description; nothing already registered is modified.
         the IDL.
     * - ``ALREADY_EXISTS``
       - A type with the given name is already known, either discovered or previously registered.
+    * - ``RELEASE_FAILED``
+      - Only with ``replace_existing`` (see :ref:`pro_type_registration_scope`): a monitor could not release the
+        definition it had. Every definition was kept.
+    * - ``BUSY``
+      - A :ref:`directory of IDL files <pro_type_registration_directory>` was being loaded. Nothing was registered: try
+        again when it has finished.
 
 Registering from a serialized TypeObject
 ------------------------------------------
@@ -77,6 +84,98 @@ every recorded type already carries its own ``TypeObject``.
    ``DomainParticipantFactory``'s type object registry. Offline recording playback registers every recorded type
    before building any of them, for exactly this reason.
 
+.. _pro_type_registration_scope:
+
+Registering for some domains
+----------------------------
+
+The overloads of |register_type-api| and |register_type_from_type_object-api| that take a |TypeRegistration-api| can
+limit the registration to some domains, so the same type name can have a different definition in each one:
+
+.. literalinclude:: /code/StatisticsBackendProTests.cpp
+    :language: c++
+    :start-after: //CONF-PRO-REGISTER-TYPE-SCOPE-EXAMPLE
+    :end-before: //!
+    :dedent: 8
+
+Domains are given by name in a |TypeScope-api|. For a domain monitored by number, the name is that number (``"0"``). A
+domain does not need to be monitored when the type is registered. The default scope is every domain, now and in the
+future, except those listed in ``excluded_domains``.
+
+If one of the domains already has another definition of the name, the registration is refused with ``ALREADY_EXISTS``. Set
+``replace_existing`` to replace it. The spies and publishers that use the old definition are stopped first, and
+``released`` lists them so the application can start them again.
+
+The |TypeRegistrationResult-api| also says in which domains the registration completed a type known only by its name
+(``completed_domains``), matched the definition already discovered (``adopted_domains``), or replaced another one
+(``replaced_domains``).
+
+.. _pro_type_registration_directory:
+
+Registering a directory of IDL files
+------------------------------------
+
+|register_idl_directory-api| registers every structure declared in a set of IDL files. ``#include`` directives are
+searched for in the directory:
+
+.. literalinclude:: /code/StatisticsBackendProTests.cpp
+    :language: c++
+    :start-after: //CONF-PRO-REGISTER-IDL-DIRECTORY-EXAMPLE
+    :end-before: //!
+    :dedent: 8
+
+A problem in one file or structure does not prevent the others from being registered. A file that cannot be parsed, or
+that declares again a type with a different definition, is skipped whole. Unions, enumerations, bitmasks, bitsets and
+aliases are only registered as part of the structures that use them.
+
+The |IdlDirectoryReport-api| lists every file, and every structure with its result:
+
+.. list-table::
+    :header-rows: 1
+
+    * - |IdlDirectoryTypeStatus-api| value
+      - Meaning
+    * - ``REGISTERED``
+      - The structure was registered.
+    * - ``ALREADY_REGISTERED``
+      - The same definition was already known.
+    * - ``NAME_CONFLICT``
+      - Another definition with the same name is already known. It was not replaced.
+    * - ``DEPENDENCY_CONFLICT``
+      - The structure uses a type that is already known with another definition.
+    * - ``FAILED``
+      - The structure could not be registered or loaded. ``message`` says why.
+
+Optional parameters:
+
+* ``type_names`` registers only the structures with these names.
+* ``progress`` is a callback that receives the number of files loaded and the total. Return ``false`` to stop: nothing is
+  registered. It must not call the backend.
+* Another overload takes a |TypeScope-api|, to register the structures only for some domains.
+
+.. _pro_type_unregistration:
+
+Unregistering a type
+--------------------
+
+|unregister_type-api| removes the definition of a type, either registered or discovered, from every domain or from those
+of a |TypeScope-api|:
+
+.. literalinclude:: /code/StatisticsBackendProTests.cpp
+    :language: c++
+    :start-after: //CONF-PRO-UNREGISTER-TYPE-EXAMPLE
+    :end-before: //!
+    :dedent: 8
+
+The spies and publishers that use the type are stopped first. Its topics stay linked to the type name and can be used
+again when it has a new definition. If the type was registered and the endpoints of the domain announce their own
+definition, that one is used at once.
+
+The definition is removed from all the requested domains or from none of them. If a monitor cannot release the type, the
+result is ``FAILED`` and every definition is kept. The other values of |UnregisterTypeStatus-api| are ``OK``,
+``INVALID_INPUT``, ``NOT_KNOWN`` (no requested domain has a definition) and ``NOT_ALLOWED`` (a built-in type of the
+monitor).
+
 Inspecting registered types
 ------------------------------
 
@@ -90,3 +189,47 @@ Inspecting registered types
 * |get_all_type_idls-api| returns every known type that has a stored IDL, whether discovered or registered, as
   a map of type name to IDL text. A caller can use it to offer existing types as a starting point when
   registering a new one.
+
+These functions describe the types known in each domain, both registered and discovered:
+
+* |get_known_types-api| returns every known type as a |KnownType-api|, with one |TypeOnDomain-api| for each domain. It
+  contains the state of the definition (``REGISTERED``, ``DISCOVERED`` or ``NAME_ONLY``), who registered it, the topics
+  that use it, its active spies and publishers, and its conflicts. |get_known_type-api| returns a single type.
+* |get_known_type_idl-api| returns the IDL of a type in a given domain, with ROS 2 names demangled or as they are on the
+  network.
+* |get_topic_type_state-api| returns what a monitor knows of the type of one of its topics.
+* |get_types_generation-api| returns a number that changes whenever any of this information does. It is cheap to call, so
+  an application can poll it to know when to refresh.
+
+.. _pro_type_conflicts:
+
+Data type conflicts
+-------------------
+
+A *data type conflict* exists when a domain uses one definition of a type name and there is another, different one.
+The other definition can be announced by an endpoint of the domain, or be stored in a loaded recording. Samples written
+with it may not be decoded correctly.
+
+|get_type_definition_conflicts-api| returns the current conflicts. Each |TypeDefinitionConflict-api| contains both
+definitions and the topics where the other one is announced:
+
+.. literalinclude:: /code/StatisticsBackendProTests.cpp
+    :language: c++
+    :start-after: //CONF-PRO-TYPE-CONFLICTS-EXAMPLE
+    :end-before: //!
+    :dedent: 8
+
+There are two ways to settle a conflict:
+
+* **Keep the definition in use**, with |dismiss_type_definition_conflict-api|. The conflict is listed again only if
+  another definition is announced or put in use.
+* **Use the other definition**, by registering it with ``replace_existing`` and ``settle_conflicts``. Set also
+  ``definition_id`` and ``definition_domain`` to those of the conflict, so the definition is registered exactly as it was
+  announced. The one parsed from the IDL may lose details such as member identifiers.
+
+|get_kept_type_definition_conflicts-api| returns the conflicts that were dismissed, and
+|keep_type_definition_conflicts-api| restores them in another session.
+|get_topics_of_other_recorded_definitions-api| returns the topics of a recording that use a definition of the type other
+than the one in use.
+
+The built-in alert rule *Data type conflict* raises an alert for each one (see :ref:`pro_alerts`).

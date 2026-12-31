@@ -7,7 +7,7 @@ Topic Data Interaction |Pro|
 
 *Fast DDS Statistics Backend* only observes a topic's data through |start_topic_spy-api| (see
 :ref:`statistics_backend_topic_spy`), which reports every sample serialized as a JSON string. *Fast DDS
-Statistics Backend Pro* adds source-timestamp reporting on the same JSON spy. It can also publish samples on a
+Statistics Backend Pro* adds the source timestamp and other metadata to the same JSON spy. It can also publish samples on a
 topic, spy a topic without the cost of JSON serialization, and describe a topic's dynamic type as a JSON schema
 that an application can use to build its own editor or field-mapping UI.
 
@@ -32,6 +32,59 @@ user-chosen topic name whose type was never discovered.
    Any sequence or array member with more than 256 elements is truncated in the serialized JSON and labeled as
    such. A sample containing a truncated collection is display-only: it
    cannot be round-tripped back through |publish_topic_sample-api| or any other JSON deserialization.
+
+Topic spy with sample metadata
+------------------------------
+
+|start_topic_spy_with_metadata-api| delivers each sample as a |TopicSample-api|, which contains the JSON data and
+information about its origin. It also accepts the optional ``type_name``, and it is stopped with |stop_topic_spy-api|:
+
+.. literalinclude:: /code/StatisticsBackendProTests.cpp
+    :language: c++
+    :start-after: //CONF-PRO-TOPIC-SPY-METADATA-EXAMPLE
+    :end-before: //!
+    :dedent: 8
+
+.. list-table::
+    :header-rows: 1
+
+    * - |TopicSample-api| field
+      - Meaning
+    * - ``json``
+      - The sample, serialized as JSON.
+    * - ``instance``
+      - Instance handle of the sample, as 32 hexadecimal digits (see :ref:`pro_topic_instances`).
+    * - ``source_timestamp_ns``, ``reception_timestamp_ns``
+      - When the sample was written and received, in nanoseconds since epoch.
+    * - ``writer_guid``
+      - GUID of the DataWriter that sent the sample.
+    * - ``identity_writer_guid``, ``sequence_number``
+      - Original DataWriter and sequence number of the sample. In a forwarded sample, this DataWriter can be different
+        from ``writer_guid``.
+    * - ``partitions``
+      - Partitions of the DataWriter that sent the sample. They are read when it is matched, so later changes are not
+        shown until it matches again.
+    * - ``collections_may_be_summarized``
+      - Whether long collections may have been truncated in ``json``.
+
+Some of this information may not be available. Check ``source_timestamp_known``, ``reception_timestamp_known``,
+``identity_known`` and ``partitions_known`` before using the corresponding fields.
+
+To receive only the samples of some instances of a keyed topic, see :ref:`pro_topic_instances_spy`.
+
+.. _pro_topic_spy_qos:
+
+Topic spy QoS
+-------------
+
+In *Fast DDS Statistics Backend Pro*, the DataReader of a spy requests the least demanding QoS, so it receives data from
+all the DataWriters of the topic even if they use different QoS. As a consequence:
+
+* It is best effort: samples that a lossy network drops are not repaired.
+* It is volatile: samples published before the spy started are not received.
+
+The exception is the ownership kind, because a DataReader only matches DataWriters of its same kind. If a topic has both,
+the spy uses the kind of most of the DataWriters that are alive when it starts, and does not receive data from the others.
 
 Publishing samples on a topic
 -------------------------------
@@ -123,6 +176,12 @@ or a field-mapping editor such as the one described above, in the shape:
       ]
     }
 
+Some nodes have additional fields:
+
+* ``is_key`` is ``true`` in the members that are part of the key of the topic.
+* ``bound`` is a list with the maximum length of a bounded string, sequence or map, or the dimensions of an array.
+* ``key`` is the schema of the keys of a map, whose values are described by ``element``.
+
 By default, when the discovery-built type is missing nested enum or bitmask metadata, the type is re-parsed
 from its stored IDL to recover it. This is needed for a full type view, though it can log a recoverable parser
 error for a type whose serialized IDL cannot be round-tripped. Pass ``reparse_idl=false`` to skip this and avoid
@@ -132,3 +191,6 @@ that noise when only the top-level field kinds are needed, for example for a qui
 instead of by ``(monitor_id, topic_name)``. It needs no live monitor or discovery-populated context, so unlike
 |get_topic_type_schema-api| it also works for a topic that never went through DDS discovery, most notably every
 topic loaded from an offline recording.
+
+If the same type name has a different definition in each domain (see :ref:`pro_type_registration_scope`), use the
+overload that also takes the identifier of a monitor. It returns the schema of the definition used in that domain.

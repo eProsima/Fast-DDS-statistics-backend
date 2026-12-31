@@ -25,6 +25,10 @@ Discovery Server network, and the statistic data related to these entities.
    |clear_monitor-api| is fully implemented in *Fast DDS Statistics Backend Pro*. It stops the monitor
    automatically if it is still active. It also removes the domain and all of its entities, not only their
    statistical data, so the same domain can be monitored again from scratch with |init_monitor-api|.
+   An overload returns the final status of the :ref:`recording <pro_recording>` of the monitor, if it had one.
+
+   In *Fast DDS Statistics Backend Pro*, |clear_statistics_data-api| keeps the latest status data of each kind of every
+   entity, because it describes the current state of the entity.
 
 .. literalinclude:: /code/StatisticsBackendTests.cpp
    :language: c++

@@ -464,13 +464,14 @@ html_static_path = ['rst/_static']
 # NOTE: sphinx_rtd_theme's layout.html reads the "css_files" template variable straight from
 # html_context (below), not from Sphinx's own html_css_files setting - setting html_css_files
 # here would be silently shadowed by the html_context assignment and never actually linked.
-# pro_badge.css and sidebar.css are therefore appended to that same list instead, after the
+# pro_badge.css, sidebar.css and tables.css are therefore appended to that same list instead, after the
 # downloaded corporate theme so they reliably win the cascade (see conf.py's rst_prolog for
 # pro_badge.css; sidebar.css fixes the theme's own sidebar caption clipping/width).
 html_context = {
         'css_files': select_css(project_source_docs_dir) + [
             '_static/css/pro_badge.css',
             '_static/css/sidebar.css',
+            '_static/css/tables.css',
         ],
         }
 

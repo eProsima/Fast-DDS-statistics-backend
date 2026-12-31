@@ -100,3 +100,8 @@ The table lists the entity kinds involved in measuring each data kind:
    ``SAMPLE_DATAS`` are exclusive to the open-source edition. The underlying *Fast DDS Pro* no longer publishes
    these statistics, so the Pro backend's |DataKind-api| does not include them. Code that switches between
    editions must not assume the two |DataKind-api| enums are interchangeable.
+
+.. note::
+   In *Fast DDS Statistics Backend Pro*, the first report of a count kind (from |RESENT_DATA-api| to
+   |EDP_PACKETS-api| in the table) is only the starting point of the count, so it is not stored (see
+   :ref:`pro_statistics_control`).

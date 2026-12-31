@@ -41,6 +41,13 @@ If an XML DataReader profile whose name matches the statistics topic name is loa
 example, to raise the history depth on a high-rate topic). Otherwise the default QoS is used, as in *Fast DDS
 Statistics Backend*.
 
+.. note::
+
+   *Fast DDS* reports the count kinds (|RESENT_DATA-api|, |HEARTBEAT_COUNT-api|, |ACKNACK_COUNT-api|,
+   |NACKFRAG_COUNT-api|, |GAP_COUNT-api|, |DATA_COUNT-api|, |PDP_PACKETS-api| and |EDP_PACKETS-api|) as a running total,
+   and the backend stores the increment since the previous report. The first report of an entity is only the starting
+   point, so it is not stored. This also applies to the first report after a reader is enabled again.
+
 Computing several statistics in one query
 --------------------------------------------
 
@@ -60,6 +67,22 @@ The two overloads mirror the single-statistic |get_data-api| overloads described
 two-entity |DataKind-api|, the other takes a single entity-id collection for a single-entity |DataKind-api|.
 Both return a map keyed by the requested |StatisticKind-api|, each value being the same |StatisticsData-api|
 series that |get_data-api| would return for that one statistic. If the database has no data for a given bin,
-the reported value is ``NaN``, as with |get_data-api|. Both throw |BadParameter-api| if the
+the reported value is ``NaN``, as with |get_data-api|, except for the count kinds (see below). Both throw |BadParameter-api| if the
 ``data_type`` requires a different entity-collection shape than the one given, if the timestamps are invalid, or
 if any entity ID has the wrong kind.
+
+.. _pro_count_bins:
+
+Bins without data in count statistics
+-------------------------------------
+
+*Fast DDS* reports a count only when its event happens, so a bin without data can mean that nothing was reported or that
+the statistic was not being collected. *Fast DDS Statistics Backend Pro* distinguishes the two cases for the count kinds
+in every overload of |get_data-api| that uses bins:
+
+* ``0``: the statistic was being collected, and no report fell in the bin.
+* ``NaN``: the statistic was not being collected, because its reader was not enabled or the participant does not publish
+  it.
+
+A ``0`` does not guarantee that no event happened during the bin. Reports are placed at the time of the machine that sent
+them, so they can fall in a different bin if its clock is not synchronized. They can also arrive in bursts.

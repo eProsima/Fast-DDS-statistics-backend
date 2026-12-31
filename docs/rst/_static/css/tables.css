@@ -1,0 +1,8 @@
+/* The Read the Docs theme sets `white-space:nowrap` on the cells of every
+ * table, so a cell with a long description makes the table scroll
+ * horizontally instead of wrapping its text.
+ */
+.wy-table-responsive table td,
+.wy-table-responsive table th {
+    white-space: normal !important;
+}

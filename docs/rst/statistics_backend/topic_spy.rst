@@ -28,6 +28,8 @@ never spied on in that monitor to begin with.
    publish on the same topic, data from the others may not be received.
 
 .. note::
-   *Fast DDS Statistics Backend Pro* extends this with a second overload that additionally reports each
-   sample's source timestamp, a resolved-by-type-name variant, and a raw (non-JSON) spy for high-throughput
-   data such as images (see :ref:`pro_topic_data_interaction`).
+   *Fast DDS Statistics Backend Pro* extends this with spies that also report the source timestamp or the full
+   metadata of each sample, a resolved-by-type-name variant, a raw (non-JSON) spy for high-throughput
+   data such as images (see :ref:`pro_topic_data_interaction`), and a spy limited to some instances of the topic (see
+   :ref:`pro_topic_instances_spy`). Its spies also use a different QoS, which matches DataWriters with different QoS on
+   the same topic (see :ref:`pro_topic_spy_qos`).
